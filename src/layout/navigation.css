@@ -1,0 +1,129 @@
+.masthead {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  transition: background-color 0.36s;
+}
+.edge {
+  padding-inline: clamp(22px, 4.4vw, 100px);
+}
+.masthead nav,
+.links,
+.talk,
+.mark,
+.toggle {
+  display: flex;
+  align-items: center;
+}
+.masthead nav {
+  height: var(--header-h);
+  justify-content: space-between;
+  font-size: 14px;
+  transition: transform 0.35s;
+}
+.solid {
+  background: var(--night);
+}
+@media (min-width: 961px) {
+  .masthead:not(.solid) nav {
+    transform: translateY(clamp(7px, calc(5.5vh - 35px), 24px));
+  }
+}
+.links {
+  gap: clamp(20px, 2.9vw, 60px);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.links a {
+  padding-block: 14px;
+  position: relative;
+}
+.links a::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  height: 1px;
+  background: currentColor;
+  inset-inline: 0;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.links a:hover::after,
+.links [aria-current]::after {
+  transform: scaleX(1);
+}
+.talk {
+  gap: 14px;
+  padding: 11px 20px;
+  border-radius: 40px;
+  border: 1px solid #fff9;
+  transition:
+    color 0.3s,
+    background 0.3s;
+}
+.talk:hover {
+  background: var(--ink);
+  color: var(--night);
+}
+.toggle {
+  display: none;
+}
+@media (max-width: 960px) {
+  .masthead nav {
+    height: var(--header-h);
+    gap: 14px;
+  }
+  .mark {
+    margin-right: auto;
+  }
+  .mark svg {
+    width: 40px;
+  }
+  .talk {
+    font-size: 13px;
+    padding: 9px 16px;
+    gap: 8px;
+  }
+  .toggle {
+    display: flex;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    order: 3;
+  }
+  .links {
+    display: none;
+  }
+  .links.expanded {
+    display: grid;
+    background: var(--night);
+    top: 100%;
+    width: 100%;
+    max-height: calc(100dvh - var(--header-h));
+    overflow: auto;
+    gap: 0;
+    padding: 12px 6vw 24px;
+  }
+  .links a {
+    font: 30px/1 var(--display);
+    border-top: 1px solid var(--line);
+  }
+  .links a::after {
+    display: none;
+  }
+  .links [aria-current] {
+    color: var(--accent);
+  }
+}
+.skip {
+  position: absolute;
+  transform: translateY(-150%);
+  padding: 12px 22px;
+  background: var(--night);
+  z-index: 2;
+}
+.skip:focus-visible {
+  transform: translate(8px, 8px);
+}

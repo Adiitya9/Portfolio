@@ -1,0 +1,135 @@
+.contact {
+  background: radial-gradient(ellipse at 18% 100%, #19272e, transparent 60%), var(--night);
+  color: var(--ink);
+}
+
+.contact-layout {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 8rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact h2 {
+  margin: 0 0 24px;
+  font: 400 clamp(5rem, 10vw, 10.5rem)/0.95 var(--display);
+  letter-spacing: -0.04em;
+}
+
+.contact .copy {
+  margin-bottom: 36px;
+  max-width: 42ch;
+}
+
+.contact-details {
+  font-size: clamp(0.92rem, 1.25vw, 1.125rem);
+}
+
+.contact-details > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-details dt,
+.contact-form label {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.contact-details dd,
+.contact-form [role='alert'] {
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-underline-offset: 0.22em;
+}
+
+.contact-details a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.contact-form {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+}
+
+.contact-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  caret-color: var(--accent);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.contact-form :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.contact-form :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 1px var(--accent);
+}
+
+.contact-form [role='alert'] {
+  color: var(--accent);
+}
+
+.contact-form button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 12rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100vw;
+  border: none;
+  background: var(--accent);
+  color: var(--night);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.contact-form button:enabled:hover {
+  background: var(--ink);
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+@media (max-width: 55rem) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 28rem) {
+  .contact-details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}

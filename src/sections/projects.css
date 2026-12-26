@@ -1,0 +1,132 @@
+#projects {
+  background: linear-gradient(var(--night-deep) 92%, var(--night));
+  overflow: clip;
+}
+.story h3 {
+  font: 400 clamp(36px, 3.8vw, 68px)/1.05 var(--display);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.story .copy {
+  font-size: clamp(16px, 1.12vw, 18px);
+}
+.story .actions {
+  margin-top: 22px;
+}
+.story .stack {
+  color: var(--accent);
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+.story details {
+  border-block: 1px solid var(--line);
+  margin-top: 24px;
+}
+.story summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 15px 0;
+}
+.story summary::-webkit-details-marker {
+  display: none;
+}
+.story summary svg {
+  transition: transform 0.32s;
+}
+.story details[open] svg {
+  transform: rotate(45deg);
+}
+.story .points {
+  margin-bottom: 24px;
+}
+#projects .wrap > .story,
+.other-work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+}
+#projects .wrap > .story {
+  align-items: center;
+  margin-bottom: clamp(80px, 10vw, 170px);
+}
+.project-frame {
+  position: relative;
+  perspective: 1000px;
+  padding: 4%;
+  pointer-events: none;
+  contain: layout paint;
+}
+.art-depth {
+  transform-origin: center center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-depth {
+    will-change: transform;
+  }
+}
+.project-text {
+  position: relative;
+  z-index: 1;
+}
+.project-art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.other-work h3 {
+  font-size: clamp(32px, 3vw, 54px);
+}
+@media (min-width: 901px) {
+  #projects .wrap > .story + .story .project-frame {
+    order: 1;
+  }
+}
+@media (max-width: 900px) {
+  #projects .wrap > .story,
+  .other-work {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .project-frame {
+    width: min(100%, 540px);
+    justify-self: center;
+  }
+}
+.category {
+  font-size: 12px;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.other-work .story {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.other-work .project-frame {
+  width: 100%;
+  padding: 2%;
+}
+.other-work .project-art {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.other-work .project-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.other-work .actions {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.story summary:hover {
+  color: var(--accent);
+}

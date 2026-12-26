@@ -1,64 +1,52 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-export function useScrollSpy(sectionIds: string[], offset: number = 100) {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] || '');
+export function useScrollSpy(sectionIds: string[], offset = 100) {
+  const [activeId, setActiveId] = useState(sectionIds[0] ?? '')
 
   useEffect(() => {
-    // Cache the offsets to prevent layout thrashing on scroll
-    const sectionOffsets = new Map<string, number>();
-    
-    const updateOffsets = () => {
-      sectionIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) sectionOffsets.set(id, el.offsetTop);
-      });
-    };
-    
-    // Initial calculation
-    updateOffsets();
-    
-    // Recalculate on resize
-    window.addEventListener('resize', updateOffsets);
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter((el) => el !== null)
+    if (!sections.length) return
 
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          // If near the bottom of the page, activate the last section
-          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
-            setActiveId(sectionIds[sectionIds.length - 1]);
-            ticking = false;
-            return;
-          }
+    let starts: number[] = []
+    let maxScroll = 0
+    let active: string | undefined
+    let frame = 0
 
-          const scrollY = window.scrollY + offset;
-
-          let currentActiveId = sectionIds[0];
-          for (let i = 0; i < sectionIds.length; i++) {
-            const id = sectionIds[i];
-            const sectionOffset = sectionOffsets.get(id);
-            if (sectionOffset !== undefined && sectionOffset <= scrollY) {
-              currentActiveId = id;
-            }
-          }
-          setActiveId(currentActiveId);
-          ticking = false;
-        });
-        ticking = true;
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      const index =
+        y >= maxScroll - 1 && y > 0
+          ? sections.length - 1
+          : starts.findLastIndex((top) => top <= y + offset)
+      const id = sections[Math.max(index, 0)].id
+      if (active !== id) {
+        active = id
+        setActiveId(id)
       }
-    };
+    }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    
-    // Trigger once on load
-    setTimeout(updateOffsets, 100);
-    setTimeout(handleScroll, 150);
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
 
+    // Read layout only when ScrollTrigger recomputes section boundaries.
+    const measure = () => {
+      starts = sections.map((el) => el.getBoundingClientRect().top + window.scrollY)
+      maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      update()
+    }
+
+    measure()
+    ScrollTrigger.addEventListener('refresh', measure)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      window.removeEventListener('resize', updateOffsets);
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [sectionIds, offset]);
+      ScrollTrigger.removeEventListener('refresh', measure)
+      window.removeEventListener('scroll', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [sectionIds, offset])
 
-  return activeId;
+  return activeId
 }

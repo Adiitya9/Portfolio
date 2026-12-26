@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Aditya Anant — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive React and TypeScript portfolio built with Vite. Fonts and landscape artwork are served locally. The application uses a relative asset base for GitHub Pages.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12+ and npm.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Verification
+
+```sh
+npm run lint
+npm run build
+npx playwright install chromium webkit
+npm test
+TEST_BUILD=1 npm test
+npm run preview
+```
+
+The Playwright suite starts a local dev server or uses the one running at 127.0.0.1 on port 5173. It checks desktop Chromium and mobile WebKit and intercepts FormSubmit requests. The live contact form sends to the email in the profile module.
+
+## Project structure
+
+- `src/content/` holds the profile, skills, history, project details and navigation. `src/data/data.ts` re-exports them.
+- `src/App.tsx` composes the page. `src/layout/`, `src/sections/` and `src/ui/` hold navigation, individual chapters and shared components.
+- `src/index.css` defines typography, colors, spacing and shared styles. Section styles live with their components.
+- `src/motion/` coordinates Lenis, GSAP and ScrollTrigger. Touch uses native scrolling. Reduced motion disables scroll animations.
+- `src/scene/` renders the WebGL2 sky and ring on demand. A CSS ring covers loading and unsupported browsers.
+- `public/` holds WebP artwork, the favicon and the downloadable resume.
+- `tests/` contains browser tests. The existing GitHub Actions workflow lints, builds and deploys pushes to main.
