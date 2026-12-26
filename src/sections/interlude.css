@@ -59,8 +59,9 @@
 .interlude.in-view .starlight {
   will-change: transform, opacity;
 }
-@media (max-width: 740px) {
+@media (max-width: 740px), (pointer: coarse) {
   .interlude .starlight-mask {
     inset: 30% 0 12%;
+    mask-image: none;
   }
 }

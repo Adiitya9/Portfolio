@@ -63,10 +63,16 @@
 }
 .art-depth {
   transform-origin: center center;
+  backface-visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
   .art-depth {
     will-change: transform;
+  }
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .project-frame {
+    perspective: none;
   }
 }
 .project-text {

@@ -103,6 +103,7 @@
     width: 100%;
     max-height: calc(100dvh - var(--header-h));
     overflow: auto;
+    overscroll-behavior: contain;
     gap: 0;
     padding: 12px 6vw 24px;
   }

@@ -1,7 +1,9 @@
 {
-  "name": "portfolio",
+  "name": "aditya-anant-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Personal portfolio of Aditya Anant — software engineer and QA automation.",
+  "author": "Aditya Anant",
   "type": "module",
   "scripts": {
     "dev": "vite",

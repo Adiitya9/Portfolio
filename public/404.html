@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10161d" />
+    <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
+    <title>Page not found — Aditya Anant</title>
+    <style>
+      :root {
+        --night: #10161d;
+        --ink: #f6f4ee;
+        --muted: #b6c0c9;
+        --accent: #abcacb;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--night);
+        color: var(--ink);
+        font: 400 16px/1.6 system-ui, -apple-system, sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 440px;
+      }
+      p.code {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      h1 {
+        font: 400 clamp(38px, 8vw, 56px)/1.05 Georgia, serif;
+        margin-bottom: 14px;
+      }
+      p.copy {
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      a {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--night);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover {
+        background: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">404</p>
+      <h1>Page not found</h1>
+      <p class="copy">The page you requested doesn’t exist or has moved.</p>
+      <a href="/Portfolio/">Back to portfolio</a>
+    </main>
+  </body>
+</html>

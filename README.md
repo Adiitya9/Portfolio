@@ -1,6 +1,6 @@
 # Aditya Anant — Portfolio
 
-A responsive React and TypeScript portfolio built with Vite. Fonts and landscape artwork are served locally. The application uses a relative asset base for GitHub Pages.
+Personal portfolio site with self-hosted fonts, local WebP artwork, and a WebGL2 hero ring, configured with a relative asset base for GitHub Pages.
 
 ## Local development
 

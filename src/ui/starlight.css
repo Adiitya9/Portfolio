@@ -12,6 +12,12 @@
 .in-view .starlight svg {
   animation-play-state: running;
 }
+@media (max-width: 768px), (pointer: coarse) {
+  .starlight svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}
 @keyframes drift {
   from {
     transform: translate3d(-1%, 2%, 0);

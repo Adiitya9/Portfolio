@@ -1,12 +1,11 @@
 import { lazy, Suspense } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { personalInfo } from '../data/data'
-import { portalStyle } from '../scene/fallback'
 import { Socials } from '../ui/Links'
 import './hero.css'
 
 function StaticRing() {
-  return <span style={portalStyle} />
+  return <span className="hero-portal" aria-hidden="true" />
 }
 
 // A failed chunk request should never take the portfolio offline.

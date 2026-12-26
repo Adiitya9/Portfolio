@@ -5,6 +5,11 @@ import './contact.css'
 
 type Submission = { status: 'idle' | 'sending' | 'sent' } | { status: 'error'; message: string }
 
+interface FormSubmitResponse {
+  success?: boolean | string
+  message?: string
+}
+
 function useContactForm(recipient: string) {
   const [submission, setSubmission] = useState<Submission>({ status: 'idle' })
   const request = useRef<AbortController | null>(null)
@@ -23,6 +28,8 @@ function useContactForm(recipient: string) {
 
     const form = event.currentTarget
     const fields = new FormData(form)
+    if (String(fields.get('_honey') ?? '').trim()) return
+
     const payload = {
       name: String(fields.get('name') ?? '').trim(),
       email: String(fields.get('email') ?? '').trim(),
@@ -49,7 +56,7 @@ function useContactForm(recipient: string) {
         body: JSON.stringify(payload),
         signal: controller.signal,
       })
-      const result = await response.json().catch(() => null)
+      const result: FormSubmitResponse | null = await response.json().catch(() => null)
       if (controller.signal.aborted) return
 
       if (response.ok && (result?.success === true || result?.success === 'true')) {
@@ -102,6 +109,14 @@ function ContactForm({ recipient }: { recipient: string }) {
       onInput={clearError}
       data-reveal
     >
+      <input
+        type="text"
+        name="_honey"
+        className="contact-honey"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div>
         <label htmlFor="name">Name</label>
         <input
@@ -141,7 +156,7 @@ function ContactForm({ recipient }: { recipient: string }) {
       {submission.status === 'error' && <p role="alert">{submission.message}</p>}
       <button type="submit" disabled={sending}>
         <span aria-live="polite">{sending ? 'Sending…' : sent ? 'Message sent!' : 'Send message'}</span>
-        {sent ? <Check size={17} aria-hidden /> : <Send size={16} aria-hidden />}
+        {sent ? <Check size={17} aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
       </button>
     </form>
   )

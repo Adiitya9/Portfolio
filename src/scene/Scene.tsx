@@ -1,16 +1,7 @@
 import gsap from 'gsap'
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef } from 'react'
 import { MathUtils, Vector2, WebGLRenderer } from 'three'
 import { createSky } from './celestial'
-import { portalStyle } from './fallback'
-
-const canvasStyle: CSSProperties = {
-  position: 'absolute',
-  inset: 0,
-  width: '100%',
-  height: '100%',
-  pointerEvents: 'none',
-}
 
 function getRenderer(canvas: HTMLCanvasElement) {
   try {
@@ -96,10 +87,11 @@ export default function Scene() {
 
       const { clientWidth: width, clientHeight: height } = canvas
       if (!width || !height) return
+      const maxPixels = coarse ? 1200000 : 3200000
       const ratio = Math.min(
         window.devicePixelRatio,
-        coarse ? 1.5 : 2,
-        Math.sqrt(3200000 / (width * height)),
+        coarse ? 1.25 : 2,
+        Math.sqrt(maxPixels / (width * height)),
       )
       if (width !== bufferWidth || height !== bufferHeight || ratio !== bufferRatio) {
         renderer.setDrawingBufferSize(width, height, ratio)
@@ -161,8 +153,8 @@ export default function Scene() {
 
   return (
     <>
-      <span ref={fallbackRef} aria-hidden style={portalStyle} />
-      <canvas ref={canvasRef} aria-hidden style={canvasStyle} />
+      <span ref={fallbackRef} className="hero-portal" aria-hidden="true" />
+      <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
     </>
   )
 }

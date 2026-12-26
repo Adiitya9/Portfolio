@@ -20,7 +20,12 @@ export default function useSmoothScroll() {
       import('lenis').then(
         ({ default: SmoothScroll }) => {
           if (!active) return
-          const instance = new SmoothScroll({ autoRaf: false, autoResize: false, lerp: 0.13 })
+          const instance = new SmoothScroll({
+            autoRaf: false,
+            autoResize: false,
+            lerp: 0.11,
+            syncTouch: false,
+          })
           lenis = instance
           const tick = (seconds: number) => instance.raf(seconds * 1000)
           const resize = () => instance.resize()
@@ -46,6 +51,8 @@ export default function useSmoothScroll() {
     })
 
     // Coalesce layout changes before Lenis and the navigation measure the page.
+    // On touch devices, ignore height-only shifts caused by collapsing browser toolbars.
+    const coarse = window.matchMedia('(pointer: coarse)').matches
     let frame = 0
     let lastWidth = document.body.clientWidth
     let lastHeight = document.body.scrollHeight
@@ -56,7 +63,9 @@ export default function useSmoothScroll() {
     const layout = new ResizeObserver(() => {
       const nextWidth = document.body.clientWidth
       const nextHeight = document.body.scrollHeight
-      if (nextWidth === lastWidth && nextHeight === lastHeight) return
+      const widthChanged = nextWidth !== lastWidth
+      const heightChanged = nextHeight !== lastHeight
+      if (!widthChanged && (!heightChanged || coarse)) return
       lastWidth = nextWidth
       lastHeight = nextHeight
       refresh()

@@ -1,4 +1,3 @@
-// The orbit follows the same scroll timeline as the list of tools.
 export default function Orbit() {
   return (
     <svg className="orbit" viewBox="-180 -128 360 256" fill="none" aria-hidden="true">
