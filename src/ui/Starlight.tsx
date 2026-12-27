@@ -1,6 +1,5 @@
 import './starlight.css'
 
-// Batch stars of the same brightness into a single path.
 const sky = [0.45, 0.7, 0.95].map((opacity, layer) => {
   const points = Array.from({ length: 24 }, (_, index) => {
     const i = index * 3 + layer

@@ -1,9 +1,9 @@
 .hero {
   position: relative;
   height: max(100svh, 540px);
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
-  background: #132e53;
+  background: linear-gradient(#132e53, #364f70 60%, var(--night-deep));
 }
 .hero-art,
 .landscape,
@@ -33,11 +33,6 @@
   object-fit: cover;
   object-position: 50% 70%;
   transform-origin: 50% 68%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .landscape {
-    will-change: transform;
-  }
 }
 .hero::after {
   pointer-events: none;
@@ -89,7 +84,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .availability,
 .explore,
@@ -100,7 +95,7 @@
 }
 .availability,
 .explore {
-  gap: 12px;
+  gap: var(--space-sm);
   min-height: 44px;
 }
 .availability::before {
@@ -111,6 +106,10 @@
   background: #a5f2c1;
   box-shadow: 0 0 0 4px #abffd21f;
 }
+.availability:hover,
+.explore:hover {
+  color: var(--accent);
+}
 .explore {
   position: absolute;
   left: 50%;
@@ -120,7 +119,7 @@
   text-transform: uppercase;
 }
 .explore svg {
-  transition: transform 0.3s;
+  transition: var(--motion-transform);
 }
 .explore:hover svg {
   transform: translateY(4px);
@@ -132,9 +131,7 @@
   width: 46px;
   height: 46px;
   justify-content: center;
-  transition:
-    color 0.25s,
-    transform 0.25s;
+  transition: var(--motion-transform);
 }
 .socials a:hover {
   color: var(--accent);
@@ -142,7 +139,6 @@
 }
 @media (min-aspect-ratio: 16/9) {
   .landscape {
-    object-fit: cover;
     object-position: 50% 68%;
   }
 }

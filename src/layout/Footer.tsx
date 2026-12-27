@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import { personalInfo } from '../data/data'
+import { personalInfo } from '../content/profile'
 import { Socials } from '../ui/Links'
 
 export default function Footer() {

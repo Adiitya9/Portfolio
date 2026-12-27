@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { navLinks } from '../data/data'
+import { navLinks } from '../content/navigation'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import './navigation.css'
 
@@ -8,60 +8,34 @@ const ids = navLinks.map(({ href }) => href.slice(1))
 
 export default function Navigation() {
   const [open, setOpen] = useState(false)
-  const [compact, setCompact] = useState(false)
   const header = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
-  const active = useScrollSpy(ids)
-  useEffect(() => {
-    let previous: boolean | undefined
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const next = window.scrollY > 45
-      if (previous === next) return
-      previous = next
-      setCompact(next)
-    }
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
-  }, [])
+  const { active, compact } = useScrollSpy(ids)
 
   useEffect(() => {
     if (!open) return
-    const outside = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setOpen(false)
-    }
-    const desktop = matchMedia('(min-width:961px)')
+    const controller = new AbortController()
+    const { signal } = controller
     const close = () => setOpen(false)
-    desktop.addEventListener('change', close)
-    document.addEventListener('pointerdown', outside)
-    return () => {
-      desktop.removeEventListener('change', close)
-      document.removeEventListener('pointerdown', outside)
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) close()
     }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      close()
+      toggle.current?.focus({ preventScroll: true })
+    }
+
+    // WebKit can leave focus outside the header after a tap.
+    document.addEventListener('keydown', closeOnEscape, { signal })
+    document.addEventListener('pointerdown', closeOutside, { signal })
+    document.addEventListener('focusin', closeOutside, { signal })
+    matchMedia('(min-width: 961px)').addEventListener('change', close, { signal })
+    return () => controller.abort()
   }, [open])
 
   return (
-    <header
-      ref={header}
-      className={`masthead${compact || open ? ' solid' : ''}`}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
-      }}
-      onKeyDown={(e) => {
-        if (open && e.key === 'Escape') {
-          setOpen(false)
-          toggle.current?.focus()
-        }
-      }}
-    >
+    <header ref={header} className={`masthead${compact || open ? ' solid' : ''}`}>
       <a href="#about" className="skip">
         Skip to profile
       </a>
@@ -78,12 +52,13 @@ export default function Navigation() {
           </svg>
         </a>
         <button
+          type="button"
           className="toggle"
           ref={toggle}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="links"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((current) => !current)}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>

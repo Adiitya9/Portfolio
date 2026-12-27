@@ -30,7 +30,7 @@ export const projects: Project[] = [
       'Integration with LLM APIs for personalized coaching',
     ],
     github: `${GITHUB_URL}/AI-Interview-Prep`,
-    demo: 'https://adiitya9.github.io/AI-Interview-Prep/login',
+    demo: 'https://adiitya9.github.io/AI-Interview-Prep/',
     featured: true,
   },
   {

@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from 'react'
-import { personalInfo } from '../data/data'
+import { personalInfo } from '../content/profile'
 
 interface ErrorBoundaryProps {
   children: ReactNode

@@ -20,7 +20,6 @@ const surface = `
   }
 `
 
-// Analytic antialiasing and glow stay local to the ring, without a full-screen bloom pass.
 const ring = `
   varying vec2 coord;
   uniform float time, pixelRatio;
@@ -169,7 +168,6 @@ export function createSky() {
         meteor.position.set(side * 0.27 * camera.aspect + 0.34 * (t - 0.5), 0.4 - 0.144 * t, 0)
       }
 
-      // Dolly the ring toward the lens while keeping the vanishing point on the valley.
       const depth = 1 - 0.98 * journey * journey
       portal.position.set(0.002 * drift.x * depth, (-0.18 + 0.002 * drift.y) * depth, 1 - depth)
       portal.rotation.z = journey * 1.8

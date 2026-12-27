@@ -1,8 +1,9 @@
-import Orbit from '../ui/Orbit'
 import { ArrowUpRight } from 'lucide-react'
-import { highlights, personalInfo, skillCategories } from '../data/data'
+import { highlights, personalInfo } from '../content/profile'
+import { skillCategories } from '../content/skills'
 import Chapter from '../ui/Chapter'
 import { Resume } from '../ui/Links'
+import Orbit from '../ui/Orbit'
 import './profile.css'
 
 export function About() {

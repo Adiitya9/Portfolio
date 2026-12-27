@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10161d" />
+    <meta name="description" content="The requested page could not be found. Return to Aditya Anant’s portfolio to explore his work and contact details." />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
     <title>Page not found — Aditya Anant</title>
     <style>
@@ -54,8 +57,12 @@
         font-weight: 600;
         text-decoration: none;
       }
-      a:hover {
+      a:is(:hover, :focus-visible) {
         background: var(--ink);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
       }
     </style>
   </head>

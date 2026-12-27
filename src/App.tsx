@@ -9,26 +9,32 @@ import Contact from './sections/Contact'
 import useSmoothScroll from './motion/useSmoothScroll'
 import useCinema from './motion/useCinema'
 import Preloader from './ui/Preloader'
+import { usePreloader } from './ui/preloaderState'
 
 export default function App() {
-  useSmoothScroll()
-  useCinema()
+  const phase = usePreloader()
+  const blocking = phase !== 'done'
+  useSmoothScroll(blocking)
+  useCinema(phase !== 'visible')
+
   return (
     <>
-      <Preloader />
-      <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Interlude />
-        <Projects />
-        <Education />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
+      <Preloader phase={phase} />
+      <div inert={blocking || undefined}>
+        <Navigation />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Interlude />
+          <Projects />
+          <Education />
+          <Certifications />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
   )
 }

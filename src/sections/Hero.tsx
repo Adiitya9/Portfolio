@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowDown } from 'lucide-react'
-import { personalInfo } from '../data/data'
+import { firstName, lastName, personalInfo } from '../content/profile'
+import Artwork from '../ui/Artwork'
 import { Socials } from '../ui/Links'
 import './hero.css'
 
@@ -8,34 +9,42 @@ function StaticRing() {
   return <span className="hero-portal" aria-hidden="true" />
 }
 
-// A failed chunk request should never take the portfolio offline.
 const Scene = lazy(() => import('../scene/Scene').catch(() => ({ default: StaticRing })))
-const [firstName, lastName] = personalInfo.name.split(' ')
-const roles = personalInfo.tagline.split(' | ')
 
 export default function Hero() {
+  const hero = useRef<HTMLElement>(null)
+  const [loadScene, setLoadScene] = useState(() => !location.hash || location.hash === '#home')
+
+  useEffect(() => {
+    if (loadScene) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setLoadScene(true)
+    }, { rootMargin: '400px 0px' })
+    // The browser may still be at scrollY=0 before fonts settle and the hash is restored.
+    let active = true
+    document.fonts.ready.then(() => {
+      if (active && hero.current) observer.observe(hero.current)
+    })
+    return () => {
+      active = false
+      observer.disconnect()
+    }
+  }, [loadScene])
+
   return (
-    <section id="home" className="hero">
+    <section ref={hero} id="home" className="hero" tabIndex={-1} aria-labelledby="home-title">
       <div className="hero-art" aria-hidden="true">
-        <img
-          className="landscape"
-          width="1672"
-          height="941"
-          decoding="async"
-          src={import.meta.env.BASE_URL + 'dusk.webp'}
-          fetchPriority="high"
-          alt=""
-        />
+        <Artwork className="landscape" file="dusk.webp" width={1672} height={941} priority />
         <Suspense fallback={<StaticRing />}>
-          <Scene />
+          {loadScene ? <Scene /> : <StaticRing />}
         </Suspense>
       </div>
       <div className="hero-copy">
-        <h1>
+        <h1 id="home-title">
           <span>{firstName}</span> <em>{lastName}</em>
         </h1>
         <p className="roles">
-          {roles.map((role) => (
+          {personalInfo.roles.map((role) => (
             <span key={role}>{role}</span>
           ))}
         </p>

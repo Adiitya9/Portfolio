@@ -1,23 +1,29 @@
+import type { ComponentPropsWithoutRef } from 'react'
 import { Download } from 'lucide-react'
-import { personalInfo, socialLinks } from '../data/data'
+import { personalInfo, socialLinks } from '../content/profile'
+
+type LinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'target' | 'rel'> & { href: string }
+
+export function Link({ href, ...props }: LinkProps) {
+  const external = href.startsWith('https://')
+  return (
+    <a
+      {...props}
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    />
+  )
+}
 
 export function Socials() {
   return (
     <div className="socials">
-      {socialLinks.map(({ name, url, icon: Icon }) => {
-        const external = url.startsWith('http')
-        return (
-          <a
-            key={name}
-            href={url}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-            aria-label={name}
-          >
-            <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
-          </a>
-        )
-      })}
+      {socialLinks.map(({ name, url, icon: Icon }) => (
+        <Link key={name} href={url} aria-label={name}>
+          <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+        </Link>
+      ))}
     </div>
   )
 }

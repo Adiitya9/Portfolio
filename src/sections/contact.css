@@ -29,7 +29,7 @@
   grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: baseline;
   padding-block: 0.45rem;
-  border-top: 1px solid var(--line);
+  border-top: var(--divider);
 }
 
 .contact-details dt,
@@ -60,22 +60,22 @@
   gap: 2rem;
 }
 
-.contact-honey {
+.contact-form .contact-honey {
   position: absolute;
-  left: -9999px;
   width: 1px;
   height: 1px;
-  opacity: 0;
+  padding: 0;
+  clip-path: inset(50%);
   pointer-events: none;
 }
 
-.contact-form :is(input, textarea) {
+.contact-form :is(input, textarea):not(.contact-honey) {
   display: block;
   width: 100%;
   padding: 0.75rem 0;
   border: 0;
   border-radius: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--divider);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -112,16 +112,13 @@
   min-width: 12rem;
   min-height: 3.5rem;
   padding: 0.75rem 1.5rem;
-  border-radius: 100vw;
-  border: none;
+  border-radius: var(--pill-radius);
   background: var(--accent);
   color: var(--night);
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 180ms ease;
 }
 
-.contact-form button:enabled:hover {
+.contact-form button:enabled:is(:hover, :focus-visible) {
   background: var(--ink);
 }
 

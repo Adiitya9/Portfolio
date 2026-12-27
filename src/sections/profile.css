@@ -9,7 +9,7 @@
   gap: 9vw;
 }
 .bio .actions {
-  margin-top: 24px;
+  margin-top: var(--space-md);
 }
 .facts {
   display: grid;
@@ -18,12 +18,13 @@
   align-content: start;
 }
 .facts div {
-  border-top: 1px solid var(--line);
+  border-top: var(--divider);
   padding-top: 22px;
 }
 .facts svg,
 .skill svg {
   color: var(--accent);
+  transition: var(--motion-transform);
 }
 .facts h3 {
   font-size: clamp(17px, 1.5vw, 24px);
@@ -40,13 +41,13 @@
 }
 .skill {
   padding-block: 20px;
-  border-top: 1px solid var(--line);
+  border-top: var(--divider);
 }
 .skill dt {
   font-size: 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
 }
 .skill dd {
   margin: 6px 0 0 32px;
@@ -65,24 +66,15 @@
     gap: 50px;
   }
   .facts {
-    grid-template-columns: 1fr 1fr;
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 }
 .bio p.copy + p {
   margin-top: 18px;
 }
-.facts div,
-.skill {
-  transition: border-color 0.25s;
-}
 .facts div:hover,
 .skill:hover {
   border-color: var(--accent);
-}
-.skill svg,
-.facts svg {
-  transition: transform 0.32s;
 }
 .skill:hover svg,
 .facts div:hover svg {
@@ -93,11 +85,6 @@
   display: block;
   width: min(100%, 400px, 50vh);
   margin: 2.5rem auto 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .orbit {
-    will-change: transform;
-  }
 }
 @media (max-width: 800px), (max-height: 580px) {
   .orbit {

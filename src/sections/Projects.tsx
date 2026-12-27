@@ -1,51 +1,35 @@
-import { ArrowUpRight, Github, Plus } from 'lucide-react'
-import { projects, type Project } from '../data/data'
+import { useId } from 'react'
+import { ArrowUpRight, Github } from 'lucide-react'
+import { projects, type Project } from '../content/projects'
+import Artwork from '../ui/Artwork'
 import Chapter from '../ui/Chapter'
+import Highlights from '../ui/Highlights'
+import { Link } from '../ui/Links'
 import './projects.css'
 
 function ProjectStory({ project }: { project: Project }) {
   const { title, description, techStack, features, demo, github, artwork, category, featured } = project
-  const src = import.meta.env.BASE_URL + artwork
+  const titleId = useId()
   return (
     <article className="story" data-reveal>
       <div className="project-frame" data-artwork={artwork}>
-        <div className="art-depth">
-          <img
-            className="project-art"
-            width="1024"
-            height={featured ? 1024 : 576}
-            decoding="async"
-            src={src}
-            alt=""
-          />
-        </div>
+        <Artwork className="project-art" file={artwork} width={1024} height={featured ? 1024 : 576} />
       </div>
       <div className="project-text">
         <p className="category">{category}</p>
-        <h3>{title}</h3>
+        <h3 id={titleId}>{title}</h3>
         <p className="copy">{description}</p>
         <p className="stack">{techStack.join('  /  ')}</p>
-        {features && (
-          <details>
-            <summary>
-              Key features <Plus size={18} aria-hidden="true" />
-            </summary>
-            <ul className="points">
-              {features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </details>
-        )}
+        {features && <Highlights label="Key features" points={features} describedBy={titleId} />}
         <div className="actions">
           {demo && (
-            <a className="action" href={demo} target="_blank" rel="noopener noreferrer">
+            <Link className="action" href={demo} aria-describedby={titleId}>
               Live demo <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            </Link>
           )}
-          <a className="action" href={github} target="_blank" rel="noopener noreferrer">
+          <Link className="action" href={github} aria-describedby={titleId}>
             {featured ? 'View code' : 'GitHub profile'} <Github size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </article>

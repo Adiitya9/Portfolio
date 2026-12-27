@@ -2,7 +2,15 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
-  transition: background-color 0.36s;
+}
+.masthead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--night);
+  opacity: 0;
+  transition: var(--header-fade);
 }
 .edge {
   padding-inline: clamp(22px, 4.4vw, 100px);
@@ -18,11 +26,11 @@
 .masthead nav {
   height: var(--header-h);
   justify-content: space-between;
-  font-size: 14px;
-  transition: transform 0.35s;
+  font-size: var(--text-sm);
+  transition: var(--header-shift);
 }
-.solid {
-  background: var(--night);
+.masthead.solid::before {
+  opacity: 1;
 }
 @media (min-width: 961px) {
   .masthead:not(.solid) nav {
@@ -47,31 +55,31 @@
   background: currentColor;
   inset-inline: 0;
   transform: scaleX(0);
-  transition: transform 0.3s;
+  transition: var(--motion-transform);
 }
-.links a:hover::after,
+.links a:is(:hover, :focus-visible)::after,
 .links [aria-current]::after {
   transform: scaleX(1);
 }
 .talk {
   gap: 14px;
   padding: 11px 20px;
-  border-radius: 40px;
+  border-radius: var(--pill-radius);
   border: 1px solid #fff9;
-  transition:
-    color 0.3s,
-    background 0.3s;
 }
-.talk:hover {
+.talk:is(:hover, :focus-visible) {
   background: var(--ink);
   color: var(--night);
 }
 .toggle {
   display: none;
 }
+.mark:hover,
+.toggle:hover {
+  color: var(--accent);
+}
 @media (max-width: 960px) {
   .masthead nav {
-    height: var(--header-h);
     gap: 14px;
   }
   .mark {
@@ -109,12 +117,13 @@
   }
   .links a {
     font: 30px/1 var(--display);
-    border-top: 1px solid var(--line);
+    border-top: var(--divider);
   }
   .links a::after {
     display: none;
   }
-  .links [aria-current] {
+  .links [aria-current],
+  .links a:hover {
     color: var(--accent);
   }
 }

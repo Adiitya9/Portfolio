@@ -1,7 +1,7 @@
 .interlude {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   align-items: center;
   min-height: 76svh;
@@ -24,7 +24,14 @@
 .interlude::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(var(--night), transparent 20%, transparent 80%, var(--night-deep));
+  background: linear-gradient(
+    var(--night) 2%,
+    #10161de6 7%,
+    #10161d80 15%,
+    #10161d1a 23%,
+    transparent 29% 80%,
+    var(--night-deep)
+  );
 }
 .interlude .principle {
   font: italic clamp(39px, 4.6vw, 84px)/1.1 var(--display);
@@ -46,7 +53,14 @@
     top: auto;
   }
   .interlude::after {
-    background: linear-gradient(var(--night) 30%, #10161d99 53%, transparent 75%, var(--night-deep));
+    background: linear-gradient(
+      var(--night) 31%,
+      #10161de6 36%,
+      #10161d80 44%,
+      #10161d1a 52%,
+      transparent 59% 75%,
+      var(--night-deep)
+    );
   }
 }
 .interlude .starlight-mask {
@@ -56,8 +70,10 @@
   pointer-events: none;
   mask-image: radial-gradient(ellipse, black 20%, transparent 72%);
 }
-.interlude.in-view .starlight {
-  will-change: transform, opacity;
+@media (min-width: 769px) and (pointer: fine) {
+  .interlude.in-view .starlight {
+    will-change: transform, opacity;
+  }
 }
 @media (max-width: 740px), (pointer: coarse) {
   .interlude .starlight-mask {

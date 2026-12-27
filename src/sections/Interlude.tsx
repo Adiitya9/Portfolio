@@ -1,5 +1,6 @@
+import { quote } from '../content/profile'
+import Artwork from '../ui/Artwork'
 import Starlight from '../ui/Starlight'
-import { quote } from '../data/data'
 import './interlude.css'
 
 const quoteWords = quote.split(' ')
@@ -7,13 +8,7 @@ const quoteWords = quote.split(' ')
 export default function Interlude() {
   return (
     <div className="interlude">
-      <img
-        width="1680"
-        height="647"
-        decoding="async"
-        src={import.meta.env.BASE_URL + 'summit.webp'}
-        alt=""
-      />
+      <Artwork file="summit-hd.webp" fallback="summit.webp" width={2022} height={778} />
       <div className="starlight-mask" aria-hidden="true">
         <Starlight />
       </div>

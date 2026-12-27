@@ -9,7 +9,7 @@ interface ChapterProps {
 
 export default function Chapter({ id, label, title, children }: ChapterProps) {
   return (
-    <section className="chapter" id={id} aria-labelledby={id + '-title'}>
+    <section className="chapter" id={id} tabIndex={-1} aria-labelledby={id + '-title'}>
       <div className="wrap">
         <div data-reveal>
           <p className="label">{label}</p>

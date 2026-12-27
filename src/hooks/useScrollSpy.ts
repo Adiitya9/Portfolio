@@ -1,52 +1,56 @@
 import { useEffect, useState } from 'react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollTrigger } from '../motion/gsap'
 
-export function useScrollSpy(sectionIds: string[], offset = 100) {
-  const [activeId, setActiveId] = useState(sectionIds[0] ?? '')
+export function useScrollSpy(sectionIds: string[]) {
+  const [navigation, setNavigation] = useState({ active: sectionIds[0], compact: false })
 
   useEffect(() => {
     const sections = sectionIds.map((id) => document.getElementById(id)).filter((el) => el !== null)
     if (!sections.length) return
 
     let starts: number[] = []
-    let maxScroll = 0
+    let pageHeight = 0
     let active: string | undefined
+    let compact = false
     let frame = 0
 
     const update = () => {
       frame = 0
       const y = window.scrollY
+      const height = window.innerHeight
+      const threshold = Math.max(100, Math.min(260, height * 0.35))
       const index =
-        y >= maxScroll - 1 && y > 0
+        y + height >= pageHeight - 1 && y > 0
           ? sections.length - 1
-          : starts.findLastIndex((top) => top <= y + offset)
+          : starts.findLastIndex((top) => top <= y + threshold)
       const id = sections[Math.max(index, 0)].id
-      if (active !== id) {
-        active = id
-        setActiveId(id)
-      }
+      if (active === id && compact === (y > 45)) return
+      active = id
+      compact = y > 45
+      setNavigation({ active, compact })
     }
 
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update)
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
     }
-
-    // Read layout only when ScrollTrigger recomputes section boundaries.
     const measure = () => {
-      starts = sections.map((el) => el.getBoundingClientRect().top + window.scrollY)
-      maxScroll = document.documentElement.scrollHeight - window.innerHeight
-      update()
+      const y = window.scrollY
+      starts = sections.map((el) => el.getBoundingClientRect().top + y)
+      pageHeight = document.documentElement.scrollHeight
+      schedule()
     }
 
     measure()
     ScrollTrigger.addEventListener('refresh', measure)
-    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
       ScrollTrigger.removeEventListener('refresh', measure)
-      window.removeEventListener('scroll', onScroll)
-      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
     }
-  }, [sectionIds, offset])
+  }, [sectionIds])
 
-  return activeId
+  return navigation
 }

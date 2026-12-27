@@ -5,7 +5,7 @@
 .story h3 {
   font: 400 clamp(36px, 3.8vw, 68px)/1.05 var(--display);
   letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-md);
   text-wrap: balance;
 }
 .story .copy {
@@ -17,32 +17,22 @@
 .story .stack {
   color: var(--accent);
   white-space: pre-wrap;
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.9;
   margin-top: 20px;
 }
 .story details {
-  border-block: 1px solid var(--line);
-  margin-top: 24px;
+  border-block: var(--divider);
+  margin-top: var(--space-md);
 }
 .story summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  cursor: pointer;
   padding: 15px 0;
 }
-.story summary::-webkit-details-marker {
-  display: none;
-}
-.story summary svg {
-  transition: transform 0.32s;
-}
-.story details[open] svg {
-  transform: rotate(45deg);
-}
 .story .points {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-md);
 }
 #projects .wrap > .story,
 .other-work {
@@ -61,14 +51,11 @@
   pointer-events: none;
   contain: layout paint;
 }
-.art-depth {
-  transform-origin: center center;
-  backface-visibility: hidden;
+.project-frame:empty {
+  display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .art-depth {
-    will-change: transform;
-  }
+.project-frame:empty + .project-text {
+  grid-column: 1 / -1;
 }
 @media (max-width: 768px), (pointer: coarse) {
   .project-frame {
@@ -80,6 +67,7 @@
   z-index: 1;
 }
 .project-art {
+  backface-visibility: hidden;
   width: 100%;
   height: auto;
   display: block;

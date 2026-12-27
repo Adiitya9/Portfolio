@@ -123,11 +123,12 @@ export default function Scene() {
 
     const size = new ResizeObserver(refresh)
     const viewport = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+      visible = entry.isIntersecting && entry.intersectionRatio > 0
       refresh()
-    })
+    }, { threshold: 0.001 })
     size.observe(canvas)
-    viewport.observe(canvas)
+    // The translated canvas extends beyond the clipped hero as it scrolls away.
+    viewport.observe(art.parentElement!)
     motion.addEventListener('change', refresh)
     document.addEventListener('visibilitychange', refresh)
     window.addEventListener('pointermove', point, { passive: true })

@@ -1,7 +1,9 @@
-import { ArrowUpRight, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { certifications, education, experiences } from '../data/data'
+import { ArrowUpRight } from 'lucide-react'
+import { certifications, education, experiences } from '../content/background'
 import Chapter from '../ui/Chapter'
+import Highlights from '../ui/Highlights'
+import { Link } from '../ui/Links'
 import './background.css'
 
 interface EntryProps {
@@ -40,16 +42,7 @@ export function Experience() {
       {experiences.map((job) => (
         <Entry key={job.company} title={job.role} organization={job.company} period={job.period}>
           {job.description && <p className="copy">{job.description}</p>}
-          <details className="training">
-            <summary>
-              {job.highlightLabel} <Plus size={16} aria-hidden="true" />
-            </summary>
-            <ul className="points">
-              {job.highlights.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </details>
+          <Highlights label={job.highlightLabel} points={job.highlights} />
         </Entry>
       ))}
     </Chapter>
@@ -69,7 +62,7 @@ export function Education() {
     >
       {education.map((item) => (
         <Entry key={item.degree} title={item.degree} organization={item.institution} period={item.year}>
-          <p className="copy">{item.description}</p>
+          {item.description && <p className="copy">{item.description}</p>}
         </Entry>
       ))}
     </Chapter>
@@ -82,9 +75,13 @@ export function Certifications() {
       {certifications.map((item) => (
         <Entry key={item.title} title={item.title} organization={item.issuer} period={item.date}>
           {item.credentialUrl && (
-            <a className="action" target="_blank" href={item.credentialUrl} rel="noopener noreferrer">
+            <Link
+              className="action"
+              href={item.credentialUrl}
+              aria-label={`View credential for ${item.title}`}
+            >
               View credential <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            </Link>
           )}
         </Entry>
       ))}

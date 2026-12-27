@@ -1,12 +1,9 @@
 .entry {
-  border-top: 1px solid var(--line);
+  border-top: var(--divider);
   padding: 36px 0;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 8vw;
-}
-.entry:first-child {
-  padding-top: 0;
 }
 .entry:last-child {
   padding-bottom: 0;
@@ -72,7 +69,8 @@
 #experience .copy {
   max-width: 58ch;
 }
-.training summary {
+.entry summary {
+  --disclosure-icon: 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -80,20 +78,10 @@
   margin-top: 8px;
   font-size: 15px;
   color: var(--accent);
-  cursor: pointer;
 }
-.training summary::-webkit-details-marker {
-  display: none;
-}
-.training summary:hover {
+.entry summary:hover {
   color: var(--ink);
 }
-.training summary svg {
-  transition: transform 0.25s;
-}
-.training[open] svg {
-  transform: rotate(45deg);
-}
-.training .points {
+.entry .points {
   margin-top: 0;
 }

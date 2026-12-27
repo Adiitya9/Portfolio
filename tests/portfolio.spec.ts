@@ -141,20 +141,85 @@ test('the hero frees its offscreen buffer and restores the original resolution',
   await expect(page.locator('.hero-art span')).toBeHidden()
 })
 
-test('preloader plays once per session, restores scroll, and respects reduced motion', async ({ page }) => {
+test('preloader plays once per session, keeps shell inert until unmount, and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   const preloader = page.locator('.preloader')
+  const shell = page.locator('#root > div:has(main)')
   await expect(preloader).toBeVisible()
+  await expect(shell).toHaveAttribute('inert', '')
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden')
-  await expect(preloader).toHaveCount(0, { timeout: 2500 })
+  await expect(preloader).toHaveClass(/exiting/, { timeout: 2000 })
+  await expect(shell).toHaveAttribute('inert', '')
+  await expect(preloader).toHaveCount(0, { timeout: 2000 })
+  await expect(shell).not.toHaveAttribute('inert')
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden')
   expect(await page.evaluate(() => sessionStorage.getItem('hasLoadedOnce'))).toBe('1')
 
   await page.reload()
   await expect(preloader).toHaveCount(0)
+  await expect(shell).not.toHaveAttribute('inert')
 
   await page.evaluate(() => sessionStorage.clear())
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   await expect(preloader).toHaveCount(0)
+  await expect(shell).not.toHaveAttribute('inert')
+})
+
+test('contact form recovers if response body stalls until timeout', async ({ page }) => {
+  await page.addInitScript(() => {
+    const origSetTimeout = window.setTimeout.bind(window)
+    // Shorten only the 15s form timeout so the test runs immediately.
+    window.setTimeout = ((fn: TimerHandler, delay?: number, ...args: unknown[]) =>
+      origSetTimeout(fn, delay === 15000 ? 120 : delay, ...args)) as typeof window.setTimeout
+    const origFetch = window.fetch.bind(window)
+    window.fetch = (input, init) => {
+      if (String(input).includes('formsubmit.co')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            new Promise((_, reject) => {
+              init?.signal?.addEventListener('abort', () =>
+                reject(new DOMException('Aborted', 'AbortError')),
+              )
+            }),
+        } as Response)
+      }
+      return origFetch(input, init)
+    }
+  })
+
+  await page.goto('/#contact')
+  const form = page.getByRole('form', { name: 'Send a message' })
+  await form.getByLabel('Name').fill('QA')
+  await form.getByLabel('Email').fill('qa@example.com')
+  await form.getByLabel('Message').fill('Stalled body test')
+  const send = form.getByRole('button')
+  await send.click()
+  await expect(form.getByRole('alert')).toContainText('timed out')
+  await expect(send).toBeEnabled()
+  await expect(send).toHaveText('Send message')
+  await expect(form.getByLabel('Message')).toHaveValue('Stalled body test')
+})
+
+test('active navigation updates to Projects after layout changes and resize on mobile', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Mobile-only navigation regression check')
+  await page.goto('/')
+  await expect(page.locator('.preloader')).toBeHidden()
+  // Expand a section above Projects and change viewport height to reproduce the layout-resize case.
+  await page.locator('#experience summary').first().click()
+  await page.setViewportSize({ width: 390, height: 740 })
+  await page.locator('#projects h2').scrollIntoViewIfNeeded()
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  await nav.getByRole('button', { name: 'Open menu' }).tap()
+  await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute(
+    'aria-current',
+    'location',
+  )
+})
+
+test('opening #contact directly on a fresh session moves focus to #contact', async ({ page }) => {
+  await page.goto('/#contact')
+  await expect(page.locator('#contact h2')).toBeInViewport()
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('contact')
 })

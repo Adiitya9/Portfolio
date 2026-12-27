@@ -12,7 +12,7 @@
 .in-view .starlight svg {
   animation-play-state: running;
 }
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .starlight svg {
     animation: none;
     opacity: 0.6;

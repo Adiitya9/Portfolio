@@ -5,8 +5,6 @@ import {
   GraduationCap,
   Linkedin,
   Mail,
-  MapPin,
-  Phone,
   ListChecks,
   type LucideIcon,
 } from 'lucide-react'
@@ -21,7 +19,6 @@ export interface ContactInfo {
   label: string
   value: string
   href?: string
-  icon: LucideIcon
 }
 
 export interface Highlight {
@@ -37,7 +34,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/aditya-anant-9a0302270/'
 export const personalInfo = {
   name: 'Aditya Anant',
   email: CONTACT_EMAIL,
-  tagline: 'Software Engineer | Java Full Stack Developer | QA Automation',
+  roles: ['Software Engineer', 'Java Full Stack Developer', 'QA Automation'],
   intro:
     'I use React for the interface, Spring Boot for the API and MySQL for the data. Then I retrace the user’s steps with Selenium, Playwright and TestNG to catch regressions.',
   about:
@@ -48,6 +45,8 @@ export const personalInfo = {
     'I’m looking for an entry-level role in software development or QA automation. If your team is hiring, I’d love to hear what you’re building.',
   resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
 }
+
+export const [firstName, lastName] = personalInfo.name.split(' ')
 
 export const quote =
   'When I build a feature, I ask what should happen. When I test it, I ask what else could happen.'
@@ -66,14 +65,13 @@ export const socialLinks: SocialLink[] = [
 ]
 
 export const contactInfo: ContactInfo[] = [
-  { label: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, icon: Mail },
-  { label: 'Phone', value: '+91 6394068419', href: 'tel:+916394068419', icon: Phone },
+  { label: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { label: 'Phone', value: '+91 6394068419', href: 'tel:+916394068419' },
   {
     label: 'LinkedIn',
     value: 'linkedin.com/in/aditya-anant-9a0302270',
     href: LINKEDIN_URL,
-    icon: Linkedin,
   },
-  { label: 'GitHub', value: 'github.com/Adiitya9', href: GITHUB_URL, icon: Github },
-  { label: 'Location', value: 'Noida, Uttar Pradesh, India', icon: MapPin },
+  { label: 'GitHub', value: 'github.com/Adiitya9', href: GITHUB_URL },
+  { label: 'Location', value: 'Noida, Uttar Pradesh, India' },
 ]
