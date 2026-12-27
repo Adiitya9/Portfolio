@@ -128,6 +128,7 @@ export default function useSmoothScroll(blocking: boolean) {
     const initialHash = location.hash
     document.fonts.ready.then(() => {
       if (signal.aborted) return
+      ScrollTrigger.refresh()
       if (initialHash && location.hash === initialHash) restore()
     })
 

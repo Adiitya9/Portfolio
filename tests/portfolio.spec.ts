@@ -219,7 +219,7 @@ test('active navigation updates to Projects after layout changes and resize on m
 })
 
 test('opening #contact directly on a fresh session moves focus to #contact', async ({ page }) => {
-  await page.goto('/#contact')
+  await page.goto('/#contact', { waitUntil: 'networkidle' })
   await expect(page.locator('#contact h2')).toBeInViewport()
-  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('contact')
+  await expect(page.locator('#contact')).toBeFocused()
 })
